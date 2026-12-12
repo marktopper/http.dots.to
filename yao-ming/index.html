@@ -3,20 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f3">
-  <meta name="description" content="The laughing basketball legend meets every status code. Browse all 64 registered HTTP status code memes, with text-free art originals.">
-  <title>Yao Ming — HTTP Dots</title>
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="description" content="The laughing basketball legend meets every status code. Browse all registered HTTP status code memes, with text-free art originals.">
+  <title>Yao Ming — http.dots.to</title>
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../assets/statuses.js"></script>
   <script defer src="../assets/gallery.js"></script>
 </head>
-<body data-style="yao-ming" data-root="../">
+<body class="style-page style-yao-ming" data-style="yao-ming" data-root="../">
   <div class="shell">
-    <header class="topbar"><a class="brand" href="../index.html">HTTP<span>.</span>dots</a><a class="toplink" href="../index.html">← All styles</a></header>
+    <header class="topbar page-topbar">
+      <a class="brand-note" href="../index.html" aria-label="http.dots.to home"><span class="brand-pin" aria-hidden="true">●</span><span class="brand">http<span>.</span>dots.to</span></a>
+      <a class="toplink" href="../index.html">← All styles</a>
+    </header>
     <main>
-      <section class="hero hero-row"><div><div class="eyebrow">HTTP status meme collection</div><h1>Yao Ming</h1><p>The laughing basketball legend meets every status code.</p></div><div class="eyebrow" data-count>64 registered status codes</div></section>
-      <div class="toolbar"><span class="count">Select an image to open it full size.</span><div class="switch" role="group" aria-label="Image type"><button class="active" type="button" data-mode="poster" aria-pressed="true">Posters</button><button type="button" data-mode="original" aria-pressed="false">Original art</button></div></div>
+      <section class="page-banner" aria-labelledby="page-title">
+        <p class="eyebrow">HTTP status meme collection</p>
+        <h1 id="page-title"><span class="headline-paper">Yao Ming</span></h1>
+        <p>The laughing basketball legend meets every status code.</p>
+        <span class="index-sticker" aria-hidden="true">64<small>statuses</small></span>
+      </section>
+      <div class="gallery-toolbar">
+        <label class="search-box gallery-search"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" data-status-search aria-label="Search status codes" placeholder="Search a code or status…" autocomplete="off"></label>
+        <div class="filter-group" role="group" aria-label="Filter by status class">
+          <button type="button" class="filter-button active" data-status-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-button" data-status-filter="1" aria-pressed="false">1xx</button>
+          <button type="button" class="filter-button" data-status-filter="2" aria-pressed="false">2xx</button>
+          <button type="button" class="filter-button" data-status-filter="3" aria-pressed="false">3xx</button>
+          <button type="button" class="filter-button" data-status-filter="4" aria-pressed="false">4xx</button>
+          <button type="button" class="filter-button" data-status-filter="5" aria-pressed="false">5xx</button>
+        </div>
+        <div class="switch" role="group" aria-label="Image type"><button class="active" type="button" data-mode="poster" aria-pressed="true">Posters</button><button type="button" data-mode="original" aria-pressed="false">Original art</button></div>
+        <span class="count" data-count aria-live="polite">64 registered status codes</span>
+      </div>
       <section class="gallery" data-gallery aria-label="Yao Ming status posters"></section>
+      <p class="empty-state" data-status-empty hidden>No status codes match. Try another search.</p>
     </main>
     <footer class="footer"><span>Temporary and obsolete entries are labeled where registered.</span><a href="https://www.iana.org/assignments/http-status-codes" target="_blank" rel="noreferrer">IANA status registry ↗</a></footer>
   </div>
