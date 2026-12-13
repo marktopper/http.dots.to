@@ -22,9 +22,9 @@
     });
     grid.innerHTML = filtered.map(([code, title, note]) => {
       const image = mode === "poster"
-        ? `${root}${style}/${code}.jpg`
-        : `${root}${style}/originals/${code}.png`;
-      const source = `${root}${style}/${code}.jpg`;
+        ? `${root}${style}/status-${code}.png`
+        : `${root}${style}/${code}.png`;
+      const source = `${root}${style}/status-${code}.png`;
       const details = note ? `<span class="note">${note}</span>` : "";
       return `<article class="status-card status-${String(code)[0]}">
         <a class="art-link" href="${image}" target="_blank" rel="noreferrer" aria-label="Open ${code} ${title} ${mode}">

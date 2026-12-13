@@ -92,7 +92,7 @@ h1 { margin-bottom: 16px; font-size: clamp(42px, 7.7vw, 92px); font-weight: 800;
 .style-yao .card-tape { background: #69a8df; transform: translateX(-50%) rotate(-3deg); }
 .style-number { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 2px 8px; color: #89602b; font: 500 10px "DM Mono", monospace; letter-spacing: .09em; text-transform: uppercase; }
 .style-number span { color: #8c8173; }
-.style-card img { display: block; width: 100%; aspect-ratio: 1; border: 1px solid #2a1c13; background: #fff; object-fit: cover; }
+.style-card img { display: block; width: 100%; aspect-ratio: 4 / 5; border: 1px solid #2a1c13; background: #fff; object-fit: cover; }
 .style-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 13px 3px 0; }
 .style-name { margin-bottom: 4px; font-size: clamp(18px, 1.8vw, 23px); font-weight: 800; line-height: 1.15; letter-spacing: -.055em; }
 .style-description { min-height: 42px; color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -121,7 +121,7 @@ h1 { margin-bottom: 16px; font-size: clamp(42px, 7.7vw, 92px); font-weight: 800;
 .status-card:nth-child(3n + 2)::before { background: #90b95b; transform: translateX(-50%) rotate(3deg); }
 .status-card:nth-child(3n)::before { background: #e99b67; transform: translateX(-50%) rotate(-1deg); }
 .art-link { display: block; overflow: hidden; background: #fff; border: 1px solid #2a1c13; }
-.status-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.status-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .card-caption { padding: 10px 3px 4px; }
 .card-caption>div { display: flex; align-items: baseline; gap: 8px; }
 .code { flex: 0 0 auto; padding: 2px 6px; border-radius: 4px; color: #fff; background: var(--green); font: 500 12px "DM Mono", monospace; }
