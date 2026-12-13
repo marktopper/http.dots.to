@@ -221,6 +221,27 @@ private func drawText(_ text: String, at point: CGPoint, font: NSFont, color: NS
     (text as NSString).draw(at: point, withAttributes: attributes)
 }
 
+private func centeredTextOrigin(_ text: String, centerX: CGFloat, baseline: CGFloat, font: NSFont) -> CGPoint {
+    let width = (text as NSString).size(withAttributes: [.font: font]).width
+    return CGPoint(x: centerX - width / 2, y: baseline)
+}
+
+private func wrappedLines(_ text: String, font: NSFont, maxWidth: CGFloat) -> [String] {
+    var lines: [String] = []
+    var current = ""
+    for word in text.split(whereSeparator: \.isWhitespace).map(String.init) {
+        let candidate = current.isEmpty ? word : "\(current) \(word)"
+        if !current.isEmpty && (candidate as NSString).size(withAttributes: [.font: font]).width > maxWidth {
+            lines.append(current)
+            current = word
+        } else {
+            current = candidate
+        }
+    }
+    if !current.isEmpty { lines.append(current) }
+    return lines
+}
+
 private func poster(for status: Status, art: CGImage) -> CGImage? {
     let colorSpace = CGColorSpaceCreateDeviceRGB()
     guard let context = CGContext(data: nil, width: posterWidth, height: posterHeight, bitsPerComponent: 8,
@@ -233,20 +254,26 @@ private func poster(for status: Status, art: CGImage) -> CGImage? {
 
     let badgeColor = color(for: status.code)
     let badge = CGRect(x: 68, y: 1160, width: 194, height: 100)
-    context.setFillColor(badgeColor.cgColor)
-    context.addPath(CGPath(roundedRect: badge, cornerWidth: 22, cornerHeight: 22, transform: nil))
-    context.fillPath()
     let codeFont = NSFont.systemFont(ofSize: 61, weight: .heavy)
-    let codeString = "\(status.code)" as NSString
-    let codeSize = codeString.size(withAttributes: [.font: codeFont])
-    drawText("\(status.code)", at: CGPoint(x: badge.midX - codeSize.width / 2, y: badge.minY + 17), font: codeFont, color: .white)
+    let codeBaseline = badge.midY - (codeFont.ascender + codeFont.descender) / 2
 
     var titleSize: CGFloat = 58
     let maxTitleWidth: CGFloat = 740
     while titleSize > 30 && (status.title as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: titleSize, weight: .bold)]).width > maxTitleWidth {
         titleSize -= 1
     }
-    drawText(status.title, at: CGPoint(x: 292, y: 1183), font: .systemFont(ofSize: titleSize, weight: .bold), color: .black)
+    let titleFont = NSFont.systemFont(ofSize: titleSize, weight: .bold)
+    let titleWidth = (status.title as NSString).size(withAttributes: [.font: titleFont]).width
+    let gap: CGFloat = 30
+    let groupWidth = badge.width + gap + titleWidth
+    let groupLeft = (CGFloat(posterWidth) - groupWidth) / 2
+    let centeredBadge = CGRect(x: groupLeft, y: badge.minY, width: badge.width, height: badge.height)
+    context.setFillColor(badgeColor.cgColor)
+    context.addPath(CGPath(roundedRect: centeredBadge, cornerWidth: 22, cornerHeight: 22, transform: nil))
+    context.fillPath()
+    drawText("\(status.code)", at: centeredTextOrigin("\(status.code)", centerX: centeredBadge.midX, baseline: codeBaseline, font: codeFont), font: codeFont, color: .white)
+    let titleBaseline = badge.midY - (titleFont.ascender + titleFont.descender) / 2
+    drawText(status.title, at: CGPoint(x: centeredBadge.maxX + gap, y: titleBaseline), font: titleFont, color: .black)
 
     let artBox = CGRect(x: 58, y: 220, width: 964, height: 880)
     let imageRect: CGRect
@@ -264,11 +291,15 @@ private func poster(for status: Status, art: CGImage) -> CGImage? {
     context.setLineWidth(2)
     context.move(to: CGPoint(x: 68, y: 194)); context.addLine(to: CGPoint(x: 1012, y: 194)); context.strokePath()
     let line = caption(for: status)
-    var captionSize: CGFloat = 34
-    while captionSize > 23 && (line as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: captionSize, weight: .semibold)]).width > 940 {
-        captionSize -= 1
+    let captionFont = NSFont.systemFont(ofSize: 34, weight: .semibold)
+    let lines = wrappedLines(line, font: captionFont, maxWidth: 940)
+    let lineHeight = captionFont.ascender - captionFont.descender + 5
+    let totalHeight = CGFloat(lines.count - 1) * lineHeight
+    let captionColor = NSColor(calibratedRed: 0.13, green: 0.09, blue: 0.07, alpha: 1)
+    for (index, captionLine) in lines.enumerated() {
+        let baseline = 103 + totalHeight - CGFloat(index) * lineHeight
+        drawText(captionLine, at: centeredTextOrigin(captionLine, centerX: CGFloat(posterWidth) / 2, baseline: baseline, font: captionFont), font: captionFont, color: captionColor)
     }
-    drawText(line, at: CGPoint(x: 70, y: 103), font: .systemFont(ofSize: captionSize, weight: .semibold), color: NSColor(calibratedRed: 0.13, green: 0.09, blue: 0.07, alpha: 1))
     _ = imageRect
     let result = context.makeImage()
     NSGraphicsContext.restoreGraphicsState()
